@@ -1,0 +1,553 @@
+/* ═══════════════════════════════════════════════
+   DELOITTE BRAND SYSTEM — Light Dashboard Theme
+   Austin Market Intelligence Terminal
+   ═══════════════════════════════════════════════ */
+
+/* ─── CSS VARIABLES ─── */
+:root {
+  /* Core Palette */
+  --dl-green:       #86BC25;
+  --dl-neon:        #86EB22;
+  --dl-blue:        #00A3E0;
+  --dl-blue-light:  #A0DCFF;
+  --dl-blue-dark:   #005587;
+  --dl-dark:        #282728;
+  --dl-white:       #FFFFFF;
+
+  /* Light Theme Surfaces */
+  --page-bg:        #F0F0F0;
+  --card-bg:        #FFFFFF;
+  --card-border:    #E0E0E0;
+  --topbar-bg:      #282728;
+
+  /* Sidebar (dark) */
+  --sidebar-bg:     #282728;
+  --sidebar-border: #383738;
+  --sidebar-hover:  #323132;
+  --sidebar-active: #1e2019;
+
+  /* Typography */
+  --text-heading:   #1a1a1a;
+  --text-body:      #282728;
+  --text-muted:     #666666;
+  --text-faint:     #999999;
+  --font: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Status colors (Deloitte digital-brand spec) */
+  --status-ok:      #86BC25;
+  --status-warn:    #E8A317;
+  --status-bad:     #DA291C;
+  --status-info:    #00A3E0;
+
+  /* Data viz color sequence (Deloitte spec — green always first) */
+  --dv1: #86BC25;
+  --dv2: #00A3E0;
+  --dv3: #282728;
+  --dv4: #86EB22;
+  --dv5: #A0DCFF;
+  --dv6: #005587;
+}
+
+/* ─── RESET ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--page-bg); }
+body {
+  font-family: var(--font);
+  color: var(--text-body);
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+button { font-family: var(--font); cursor: pointer; }
+input  { font-family: var(--font); }
+
+/* ─── SCROLLBARS ─── */
+::-webkit-scrollbar              { width: 5px; height: 5px; }
+::-webkit-scrollbar-track        { background: #f0f0f0; }
+::-webkit-scrollbar-thumb        { background: #ccc; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover  { background: var(--dl-green); }
+
+/* ═══════════════════════════════════════════════
+   TOP NAVIGATION BAR
+   Dark bg + 4px Deloitte green top border (signature pattern)
+   ═══════════════════════════════════════════════ */
+#topbar {
+  background: var(--topbar-bg);
+  border-top: 4px solid var(--dl-green);
+  height: 54px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  flex-shrink: 0;
+  gap: 28px;
+  z-index: 200;
+}
+
+.logo-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 24px;
+  border-right: 1px solid #404040;
+}
+.logo-wordmark {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.logo-tagline {
+  font-size: 9px;
+  font-style: italic;
+  color: var(--dl-green);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.topbar-meta   { display: flex; align-items: center; gap: 24px; flex: 1; }
+.meta-pill     { display: flex; flex-direction: column; gap: 1px; }
+.meta-label    { font-size: 8px; font-weight: 700; color: #888; letter-spacing: 0.14em; text-transform: uppercase; }
+.meta-value    { font-size: 10px; font-weight: 600; color: #E0E0E0; letter-spacing: 0.04em; }
+
+.topbar-right  { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+
+#cmd-btn {
+  background: transparent;
+  border: 1px solid #505050;
+  color: #aaa;
+  padding: 5px 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.15s;
+}
+#cmd-btn:hover  { border-color: var(--dl-green); color: var(--dl-green); }
+#cmd-btn.active { background: var(--dl-green); border-color: var(--dl-green); color: #000; }
+
+#live-clock {
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  min-width: 68px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ═══════════════════════════════════════════════
+   CMD PANEL
+   ═══════════════════════════════════════════════ */
+#cmd-panel {
+  background: #111;
+  border-bottom: 2px solid var(--dl-green);
+  padding: 10px 20px;
+  max-height: 116px;
+  overflow-y: auto;
+  display: none;
+  flex-shrink: 0;
+}
+#cmd-panel.open { display: block; }
+#cmd-log {
+  font-size: 11px;
+  color: var(--dl-neon);
+  line-height: 1.7;
+  white-space: pre;
+  font-family: 'Courier New', monospace;
+}
+.cmd-row   { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.cmd-caret { color: var(--dl-neon); font-size: 12px; }
+#cmd-input {
+  background: none;
+  border: none;
+  outline: none;
+  color: #aef0ae;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  flex: 1;
+}
+
+/* ═══════════════════════════════════════════════
+   BODY LAYOUT
+   ═══════════════════════════════════════════════ */
+#body-wrap { display: flex; flex: 1; overflow: hidden; }
+
+/* ═══════════════════════════════════════════════
+   SIDEBAR
+   Dark (#282728), white text, green active states
+   Per Deloitte dashboard sidebar spec
+   ═══════════════════════════════════════════════ */
+#sidebar {
+  width: 232px;
+  background: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-right: 1px solid var(--sidebar-border);
+}
+
+.sidebar-search-wrap { padding: 12px; border-bottom: 1px solid var(--sidebar-border); }
+
+#sidebar-search {
+  width: 100%;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid #404040;
+  border-radius: 2px;
+  color: #E0E0E0;
+  padding: 7px 10px;
+  font-size: 11px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+#sidebar-search::placeholder { color: #666; }
+#sidebar-search:focus         { border-color: var(--dl-green); }
+
+.sidebar-filters {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--sidebar-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.f-btn {
+  background: transparent;
+  border: 1px solid #404040;
+  color: #888;
+  padding: 3px 9px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.12s;
+}
+.f-btn:hover { border-color: var(--dl-green); color: var(--dl-green); }
+.f-btn.on    { background: var(--dl-green); border-color: var(--dl-green); color: #000; }
+
+#co-list { flex: 1; overflow-y: auto; }
+#co-list::-webkit-scrollbar-track { background: var(--sidebar-bg); }
+#co-list::-webkit-scrollbar-thumb { background: #404040; }
+
+/* Company row in sidebar */
+.co-row {
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #1e1e1e;
+  border-left: 3px solid transparent;
+  transition: background 0.1s;
+}
+.co-row:hover   { background: var(--sidebar-hover); }
+.co-row.sel     { background: var(--sidebar-active); border-left-color: var(--dl-green); }
+
+.co-row-top    { display: flex; justify-content: space-between; align-items: center; }
+.co-id         { font-size: 11px; font-weight: 700; color: #E0E0E0; letter-spacing: 0.06em; }
+.co-row.sel .co-id { color: var(--dl-green); }
+.co-chg        { font-size: 10px; font-weight: 700; }
+.co-fullname   { font-size: 10px; color: #888; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.co-sector-tag { font-size: 9px; font-weight: 600; margin-top: 2px; }
+
+.co-ai-row   { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.co-ai-lbl   { font-size: 8px; color: #555; font-weight: 700; letter-spacing: 0.1em; }
+.co-ai-track { flex: 1; height: 3px; background: #383838; border-radius: 2px; overflow: hidden; }
+.co-ai-fill  { height: 100%; border-radius: 2px; }
+.co-ai-num   { font-size: 9px; font-weight: 700; }
+
+.sidebar-footer {
+  padding: 9px 14px;
+  border-top: 1px solid var(--sidebar-border);
+  font-size: 9px;
+  color: #555;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════
+   MAIN PANEL
+   ═══════════════════════════════════════════════ */
+#main-panel { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+/* ═══════════════════════════════════════════════
+   COMPANY HEADER
+   White background, green-top-border KPI cards
+   ═══════════════════════════════════════════════ */
+#co-header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--card-border);
+  padding: 16px 24px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+/* Subtle decorative circle motif (Deloitte brand element) */
+#co-header::after {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  border: 1px solid rgba(134,188,37,0.08);
+  pointer-events: none;
+}
+
+.hdr-row     { display: flex; align-items: flex-start; gap: 24px; position: relative; }
+.hdr-info    { flex: 1; min-width: 0; }
+.hdr-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.hdr-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-heading);
+  letter-spacing: -0.02em;
+}
+.hdr-ticker {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--dl-green);
+  letter-spacing: 0.14em;
+  background: rgba(134,188,37,0.08);
+  padding: 3px 10px;
+  border: 1px solid rgba(134,188,37,0.25);
+  border-radius: 2px;
+}
+.hdr-stage {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 2px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hdr-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 680px;
+  margin-bottom: 8px;
+}
+.hdr-meta       { display: flex; gap: 20px; flex-wrap: wrap; }
+.hdr-meta span  { font-size: 11px; color: #999; }
+
+/* KPI strip — Deloitte card pattern with green top border */
+.kpi-strip { display: flex; gap: 10px; flex-shrink: 0; }
+.kpi-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-top: 3px solid var(--dl-green);
+  border-radius: 3px;
+  padding: 12px 16px;
+  min-width: 108px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.kpi-lbl { font-size: 8px; font-weight: 700; color: var(--text-faint); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 5px; }
+.kpi-num { font-size: 20px; font-weight: 700; color: var(--text-heading); line-height: 1; }
+.kpi-sub { font-size: 10px; font-weight: 600; margin-top: 4px; }
+.kpi-bar      { height: 3px; background: #eee; margin-top: 7px; border-radius: 2px; overflow: hidden; }
+.kpi-bar-fill { height: 100%; border-radius: 2px; }
+
+/* ═══════════════════════════════════════════════
+   TAB BAR
+   Green active underline — Deloitte interactive pattern
+   ═══════════════════════════════════════════════ */
+#tab-bar {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--card-border);
+  display: flex;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+#tab-bar::-webkit-scrollbar { height: 2px; }
+
+.tab {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 10px 18px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #999;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.tab:hover  { color: var(--dl-dark); background: rgba(134,188,37,0.04); }
+.tab.active { color: var(--dl-green); border-bottom-color: var(--dl-green); background: rgba(134,188,37,0.04); }
+
+/* ═══════════════════════════════════════════════
+   CONTENT AREA
+   ═══════════════════════════════════════════════ */
+#content { flex: 1; overflow-y: auto; padding: 20px 24px; background: var(--page-bg); }
+
+/* ─── GRID HELPERS ─── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr;             gap: 16px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr;         gap: 16px; }
+.g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;     gap: 14px; }
+.s2 { grid-column: span 2; }
+.s3 { grid-column: span 3; }
+.s4 { grid-column: span 4; }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 3px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.card.accent      { border-top: 3px solid var(--dl-green); }
+.card.accent-left { border-left: 4px solid var(--dl-green); }
+
+.card-title {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #F0F0F0;
+}
+
+/* ─── STAT ROWS ─── */
+.srow { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #F5F5F5; }
+.srow:last-child { border-bottom: none; }
+.srow-lbl { font-size: 11px; color: var(--text-muted); }
+.srow-val { font-size: 11px; font-weight: 700; color: var(--text-body); }
+
+/* ─── PROGRESS BARS ─── */
+.pbar-wrap  { margin-bottom: 11px; }
+.pbar-head  { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.pbar-lbl   { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+.pbar-pct   { font-size: 11px; font-weight: 700; }
+.pbar-track { height: 5px; background: #F0F0F0; border-radius: 3px; overflow: hidden; }
+.pbar-fill  { height: 100%; border-radius: 3px; }
+
+/* ─── INSIGHT BLOCKS ─── */
+.insight {
+  background: #FAFAFA;
+  border: 1px solid #EBEBEB;
+  border-left: 4px solid var(--dl-green);
+  border-radius: 2px;
+  padding: 12px 14px;
+}
+.insight-ttl  { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+.insight-body { font-size: 11px; color: var(--text-muted); line-height: 1.65; }
+
+/* ─── TAGS ─── */
+.tag       { display: inline-block; padding: 3px 9px; border-radius: 2px; font-size: 10px; font-weight: 600; margin: 2px; }
+.tag-gray  { background: #F5F5F5; border: 1px solid #E0E0E0; color: #555; }
+.tag-green { background: rgba(134,188,37,0.10); border: 1px solid rgba(134,188,37,0.30); color: #4a6e0a; }
+.tag-blue  { background: rgba(0,163,224,0.08);  border: 1px solid rgba(0,163,224,0.25); color: #005587; }
+
+/* ─── NEWS ITEMS ─── */
+.news-row          { padding: 9px 0; border-bottom: 1px solid #F0F0F0; display: flex; gap: 14px; align-items: flex-start; }
+.news-row:last-child { border-bottom: none; }
+.news-dt  { font-size: 10px; color: #BDBDBD; font-weight: 700; flex-shrink: 0; white-space: nowrap; }
+.news-txt { font-size: 11px; color: var(--text-muted); line-height: 1.55; }
+
+/* ─── PHASE ROADMAP ─── */
+.phase      { margin-bottom: 16px; padding-left: 16px; border-left: 3px solid var(--dl-green); }
+.phase-lbl  { font-size: 9px; font-weight: 700; color: #BDBDBD; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 3px; }
+.phase-ttl  { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+.phase-body { font-size: 11px; color: var(--text-muted); line-height: 1.6; }
+
+/* ─── CONTACT CARD ─── */
+.contact-av {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(134,188,37,0.10);
+  border: 2px solid rgba(134,188,37,0.30);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 700;
+  color: var(--dl-green);
+  flex-shrink: 0;
+}
+.contact-name { font-size: 13px; font-weight: 700; color: var(--text-heading); }
+.contact-role { font-size: 11px; color: var(--text-muted); }
+
+/* ─── GAUGE (SVG) ─── */
+.gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.gauge-lbl  { font-size: 9px; font-weight: 700; color: #999; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ─── REVENUE MINI BARS ─── */
+.rev-bars { display: flex; align-items: flex-end; gap: 5px; }
+.rb-col   { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.rb-fill  { width: 28px; border-radius: 2px 2px 0 0; }
+.rb-yr    { font-size: 9px; color: #BDBDBD; font-weight: 600; }
+
+/* ─── FINANCIAL BAR CHART ─── */
+.fb-wrap  { display: flex; gap: 28px; align-items: flex-end; padding: 12px 0; }
+.fb-col   { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.fb-chg   { font-size: 10px; font-weight: 700; min-height: 16px; }
+.fb-bar   { width: 52px; background: #F0F0F0; border-radius: 4px 4px 0 0; height: 90px; display: flex; align-items: flex-end; overflow: hidden; }
+.fb-inner { width: 100%; border-radius: 4px 4px 0 0; }
+.fb-val   { font-size: 12px; font-weight: 700; color: var(--text-heading); }
+.fb-yr    { font-size: 10px; color: #999; font-weight: 600; }
+
+/* ─── SPEND BREAKDOWN CARDS ─── */
+.spend-card  { background: #FAFAFA; border: 1px solid #EBEBEB; border-radius: 3px; padding: 12px 14px; }
+.spend-head  { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.spend-name  { font-size: 10px; color: var(--text-muted); font-weight: 700; }
+.spend-val   { font-size: 16px; font-weight: 700; }
+.spend-pct   { font-size: 9px; color: #BDBDBD; margin-top: 5px; }
+
+/* ─── OPPORTUNITY MATRIX ─── */
+.opp-card       { background: #FAFAFA; border: 1px solid #EBEBEB; border-top: 3px solid #E0E0E0; border-radius: 3px; padding: 12px; }
+.opp-score-num  { font-size: 24px; font-weight: 700; line-height: 1; }
+.opp-score-sub  { font-size: 8px; color: #BDBDBD; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.opp-name       { font-size: 10px; color: var(--text-muted); line-height: 1.5; margin-bottom: 8px; min-height: 36px; }
+
+.osp-row  { margin-bottom: 4px; }
+.osp-head { display: flex; justify-content: space-between; margin-bottom: 2px; }
+.osp-lbl  { font-size: 8px; color: #BDBDBD; font-weight: 700; }
+.osp-val  { font-size: 8px; color: #999; }
+.osp-track { height: 3px; background: #E8E8E8; border-radius: 2px; overflow: hidden; }
+.osp-fill  { height: 100%; background: var(--dl-green); border-radius: 2px; }
+
+/* ═══════════════════════════════════════════════
+   STATUS BAR
+   Deloitte Green background, black text (brand spec)
+   ═══════════════════════════════════════════════ */
+#statusbar {
+  background: var(--dl-green);
+  padding: 4px 20px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.sb-item      { font-size: 10px; color: #000; font-weight: 400; letter-spacing: 0.07em; white-space: nowrap; }
+.sb-item.bold { font-weight: 700; }
+.sb-sep       { color: rgba(0,0,0,0.30); margin: 0 14px; font-size: 10px; }
+#sb-right     { margin-left: auto; font-size: 9px; color: rgba(0,0,0,0.50); font-weight: 700; letter-spacing: 0.12em; white-space: nowrap; }
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════ */
+@media (max-width: 960px) {
+  #sidebar       { width: 196px; }
+  .g3            { grid-template-columns: 1fr 1fr; }
+  .s3            { grid-column: span 2; }
+  .g4            { grid-template-columns: 1fr 1fr; }
+  .kpi-strip     { gap: 7px; }
+  .kpi-num       { font-size: 16px; }
+  .kpi-card      { min-width: 88px; padding: 10px 12px; }
+  .hdr-name      { font-size: 18px; }
+}
+
+@media (max-width: 700px) {
+  .topbar-meta   { display: none; }
+  .hdr-row       { flex-direction: column; }
+  .kpi-strip     { flex-wrap: wrap; }
+  .g2, .g3, .g4 { grid-template-columns: 1fr; }
+  .s2, .s3, .s4 { grid-column: span 1; }
+}

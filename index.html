@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deloitte | Austin Market Intelligence Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ─── TOP BAR ─── -->
+  <div id="topbar">
+    <div class="logo-block">
+      <div class="logo-wordmark">Deloitte.</div>
+      <div class="logo-tagline">Together makes progress</div>
+    </div>
+    <div class="topbar-meta">
+      <div class="meta-pill">
+        <span class="meta-label">Market</span>
+        <span class="meta-value">Austin, TX</span>
+      </div>
+      <div class="meta-pill">
+        <span class="meta-label">Companies</span>
+        <span class="meta-value">10 Tracked</span>
+      </div>
+      <div class="meta-pill">
+        <span class="meta-label">Coverage</span>
+        <span class="meta-value">Private + Public</span>
+      </div>
+      <div class="meta-pill">
+        <span class="meta-label">Purpose</span>
+        <span class="meta-value">AI Strategy Consulting</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button id="cmd-btn">CMD</button>
+      <span id="live-clock">00:00:00</span>
+    </div>
+  </div>
+
+  <!-- ─── CMD PANEL ─── -->
+  <div id="cmd-panel">
+    <div id="cmd-log"></div>
+    <div class="cmd-row">
+      <span class="cmd-caret">›</span>
+      <input id="cmd-input" placeholder="HELP · LIST · &lt;COMPANY ID&gt; · CLEAR" autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+
+  <!-- ─── BODY ─── -->
+  <div id="body-wrap">
+
+    <!-- ─── SIDEBAR ─── -->
+    <div id="sidebar">
+      <div class="sidebar-search-wrap">
+        <input id="sidebar-search" placeholder="Search companies…" autocomplete="off">
+      </div>
+      <div class="sidebar-filters">
+        <button class="f-btn on" data-s="ALL">All</button>
+        <button class="f-btn" data-s="Technology Hardware">HW</button>
+        <button class="f-btn" data-s="E-Commerce SaaS">SaaS</button>
+        <button class="f-btn" data-s="Travel Technology">Travel</button>
+        <button class="f-btn" data-s="HR Technology">HR</button>
+      </div>
+      <div id="co-list"></div>
+      <div class="sidebar-footer" id="list-count"></div>
+    </div>
+
+    <!-- ─── MAIN PANEL ─── -->
+    <div id="main-panel">
+      <div id="co-header"></div>
+      <div id="tab-bar"></div>
+      <div id="content"></div>
+    </div>
+
+  </div>
+
+  <!-- ─── STATUS BAR ─── -->
+  <div id="statusbar">
+    <span class="sb-item bold" id="sb-co">—</span>
+    <span class="sb-sep">|</span>
+    <span class="sb-item" id="sb-sec">—</span>
+    <span class="sb-sep">|</span>
+    <span class="sb-item" id="sb-ai">—</span>
+    <span class="sb-sep">|</span>
+    <span class="sb-item" id="sb-rev">—</span>
+    <span class="sb-sep">|</span>
+    <span class="sb-item" id="sb-emp">—</span>
+    <span class="sb-sep">|</span>
+    <span class="sb-item" id="sb-tab">—</span>
+    <span id="sb-right">Deloitte · Austin Market Intelligence · AI Strategy</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
